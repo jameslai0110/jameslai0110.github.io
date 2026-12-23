@@ -39,13 +39,16 @@ test('missing intro in one language is reported', () => {
   assert.match(compareContent(data(lang(), zh)).join('\n'), /experience\[0\] \(Acme\) intro/);
 });
 
-test('different company or period is reported', () => {
+test('different period is reported', () => {
   const zh = lang();
-  zh.experience[1].company = 'Gamma';
   zh.experience[1].period = '2018 – 2020';
-  const out = compareContent(data(lang(), zh)).join('\n');
-  assert.match(out, /experience\[1\] company/);
-  assert.match(out, /experience\[1\] period/);
+  assert.match(compareContent(data(lang(), zh)).join('\n'), /experience\[1\] period/);
+});
+
+test('translated company names are allowed', () => {
+  const zh = lang();
+  zh.experience[0].company = '巴可';
+  assert.deepEqual(compareContent(data(lang(), zh)), []);
 });
 
 test('different job, skill, and education counts are reported', () => {

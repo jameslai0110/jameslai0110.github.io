@@ -17,7 +17,7 @@ function compareContent(data) {
     const label = `experience[${i}] (${job.company})`;
     same(`${label} bullets`, job.bullets.length, other.bullets.length);
     same(`${label} intro`, Boolean(job.intro), Boolean(other.intro));
-    same(`experience[${i}] company`, job.company, other.company);
+    // Company names may be translated; the period must match exactly.
     same(`experience[${i}] period`, job.period, other.period);
   });
 
