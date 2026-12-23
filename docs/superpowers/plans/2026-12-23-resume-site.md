@@ -1474,7 +1474,7 @@ cd "$ROOT"
 python3 -m http.server "$PORT" --bind 127.0.0.1 >/dev/null 2>&1 &
 SERVER_PID=$!
 PROFILE="$(mktemp -d)"
-trap 'kill "$SERVER_PID" 2>/dev/null; rm -rf "$PROFILE"' EXIT
+trap 'kill "$SERVER_PID" 2>/dev/null; wait "$SERVER_PID" 2>/dev/null; rm -rf "$PROFILE"' EXIT
 
 for _ in $(seq 1 50); do
   curl -sf "$BASE/" >/dev/null && break
