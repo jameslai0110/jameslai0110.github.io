@@ -23,7 +23,7 @@ const RESUME = {
     headline: 'Software Engineer – Backend & Test Infrastructure',
     location: 'New Taipei City, Taiwan',
     summary:
-      'Software engineer with 10+ years across backend, test infrastructure, and embedded Linux. Writes backend services and REST APIs in Python (Django, Flask), plus the CI/CD pipelines and test frameworks around them. At Barco, took over a Django reporting platform on a 500GB MSSQL database and brought key API response times from 10–20s to under 3s.',
+      'Software engineer with 10+ years, mostly in Python backend. Built API services for a forex trading platform and online games, and backend services for an enterprise cloud storage product. For the past six years at Barco, owned a Django test reporting platform and built CI and test tooling. Works mainly with Django, Flask, MySQL/MSSQL, Redis, and Docker, with a background in Linux BSP work.',
     experience: [
       {
         company: 'Barco',
@@ -113,7 +113,7 @@ const RESUME = {
     headline: '軟體工程師－後端與測試基礎架構',
     location: '台灣新北市',
     summary:
-      '10 年以上軟體開發經驗，涵蓋後端、測試基礎架構與嵌入式 Linux。用 Python（Django、Flask）寫後端服務和 REST API，也做 CI/CD 與測試框架。在巴可接手 Django 測試報告平台（MSSQL、500GB），把關鍵 API 回應時間從 10–20 秒降到 3 秒內。',
+      '10 年以上軟體開發經驗，以 Python 後端為主。做過外匯交易平台與遊戲的 API 服務、企業雲端儲存的後端，近六年在巴可負責 Django 測試報告平台，也開發 CI 與測試工具。常用 Django、Flask、MySQL／MSSQL、Redis 與 Docker，也有 Linux BSP 的系統層經驗。',
     experience: [
       {
         company: '巴可',
