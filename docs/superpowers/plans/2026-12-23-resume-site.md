@@ -151,7 +151,7 @@ test('isPrivateAllowed: only with private=1 on localhost', () => {
 
 - [ ] **Step 2: Run the tests to verify they fail**
 
-Run: `node --test tests/`
+Run: `node --test tests/*.test.js`
 Expected: FAIL with `Cannot find module '../app.js'`.
 
 - [ ] **Step 3: Write `app.js` with the pure helpers**
@@ -196,7 +196,7 @@ Expected: FAIL with `Cannot find module '../app.js'`.
 
 - [ ] **Step 4: Run the tests to verify they pass**
 
-Run: `node --test tests/`
+Run: `node --test tests/*.test.js`
 Expected: all 7 tests pass.
 
 - [ ] **Step 5: Commit**
@@ -299,7 +299,7 @@ test('empty strings are reported', () => {
 
 - [ ] **Step 2: Run the tests to verify they fail**
 
-Run: `node --test tests/`
+Run: `node --test tests/*.test.js`
 Expected: FAIL with `Cannot find module '../scripts/check-content.js'`.
 
 - [ ] **Step 3: Write `scripts/check-content.js`**
@@ -371,7 +371,7 @@ if (require.main === module) {
 
 - [ ] **Step 4: Run the tests to verify they pass**
 
-Run: `node --test tests/`
+Run: `node --test tests/*.test.js`
 Expected: all tests pass (7 from Task 2 + 8 new).
 
 - [ ] **Step 5: Commit**
@@ -826,7 +826,7 @@ with:
 
 - [ ] **Step 3: Run the unit tests (rendering code must not break Node loading)**
 
-Run: `node --test tests/`
+Run: `node --test tests/*.test.js`
 Expected: all tests pass.
 
 - [ ] **Step 4: Check rendering in headless Chrome**
@@ -1335,7 +1335,7 @@ test('secretsFrom: missing fields are skipped', () => {
 
 - [ ] **Step 3: Run the tests to verify they fail**
 
-Run: `node --test tests/`
+Run: `node --test tests/*.test.js`
 Expected: FAIL with `Cannot find module '../scripts/check-privacy.js'`.
 
 - [ ] **Step 4: Write `scripts/check-privacy.js`**
@@ -1430,7 +1430,7 @@ if (require.main === module) main();
 
 - [ ] **Step 5: Run the tests to verify they pass**
 
-Run: `node --test tests/`
+Run: `node --test tests/*.test.js`
 Expected: all tests pass.
 
 - [ ] **Step 6: Run the privacy check against the repo**
@@ -1593,7 +1593,7 @@ Open http://127.0.0.1:8765/ (add `?lang=zh` for Chinese).
 ## Tests
 
 ```bash
-node --test tests/
+node --test tests/*.test.js
 ```
 
 ## PDFs
@@ -1640,7 +1640,7 @@ Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>"
 - [ ] **Step 1: Run all checks**
 
 ```bash
-node --test tests/
+node --test tests/*.test.js
 node scripts/check-content.js
 node scripts/check-privacy.js
 ```
