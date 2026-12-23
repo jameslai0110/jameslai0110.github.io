@@ -365,7 +365,7 @@ body {
 
 .bullets li {
   margin: 3px 0;
-  transition: color 0.15s;
+  transition: opacity 0.15s;
 }
 
 .bullets li::marker {
@@ -441,11 +441,10 @@ code {
     color: var(--accent);
   }
 
-  /* While a bullet is hovered, its siblings drop to the muted color
-     (no weight change, so nothing reflows). */
-  .bullets:has(li:hover) li:not(:hover),
-  .bullets:has(li:hover) li:not(:hover) .metric {
-    color: var(--muted);
+  /* While a bullet is hovered, its siblings fade well back so the hovered
+     one clearly stands out (no weight change, so nothing reflows). */
+  .bullets:has(li:hover) li:not(:hover) {
+    opacity: 0.35;
   }
 
   .skill-row:hover dt,
