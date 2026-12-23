@@ -32,7 +32,7 @@ const RESUME = {
         tags: ['Python', 'Django', 'MSSQL', 'REST API', 'Grafana', 'Jenkins', 'pytest', 'Appium'],
         intro: 'Developed internal tooling and co-maintained backend services and CI/CD for a globally distributed test organization.',
         bullets: [
-          'Owned the internal Django test reporting platform (MSSQL, 500GB, 30–40 active users). Fixed several N+1 query patterns with `select_related` and `prefetch_related`, bringing key API response times from **10–20s to under 3s**.',
+          'Owned the internal Django test reporting platform (MSSQL, 500GB, about 30–40 users). Fixed N+1 queries, indexed the most-queried fields, and added Django caching to cut database load, bringing key API response times from **10–20s to under 3s**.',
           'Built REST APIs on the platform that Grafana uses to show test counts, results, and failures per build and product feature. Users also query the APIs directly.',
           'Added a failure screenshot gallery (Django templates, JavaScript) that shows what was on screen when each test failed.',
           "Rebuilt the CI result-reporting plugin as a versioned, unit-tested Python package when moving from the unmaintained nose to pytest. Every CI run's results sync automatically to the in-house Django reporting platform and PractiTest.",
@@ -128,7 +128,7 @@ const RESUME = {
         tags: ['Python', 'Django', 'MSSQL', 'REST API', 'Grafana', 'Jenkins', 'pytest', 'Appium'],
         intro: '在跨國測試部門開發內部工具，並與同事維護後端服務與 CI/CD。',
         bullets: [
-          '負責內部 Django 測試報告平台（MSSQL、500GB 資料、30–40 位活躍使用者）。以 `select_related`、`prefetch_related` 解決多處 N+1 查詢問題，關鍵 API 回應時間從 **10–20 秒縮短至 3 秒內**。',
+          '負責內部 Django 測試報告平台（MSSQL、500GB 資料、約 30–40 位使用者）。解決 N+1 查詢、為常用查詢欄位建立 index、以 Django cache 減輕資料庫負載，關鍵 API 回應時間從 **10–20 秒縮短至 3 秒內**。',
           '在測試報告平台上開發 REST API，讓 Grafana 依 build 與產品功能呈現測試數量、結果與失敗項目，使用者也能透過 API 查詢資料。',
           '使用 Django template 與 JavaScript 開發失敗截圖頁面，可查看每個測試失敗當下的畫面。',
           '因 nose 停止維護而改用 pytest，重新開發 CI 測試結果回報外掛，包裝成具版本管理與單元測試的 Python 套件；每次 CI 結果自動同步至自建的 Django 測試報告平台與 PractiTest。',
