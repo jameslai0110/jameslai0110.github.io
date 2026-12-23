@@ -9,6 +9,8 @@
   --btn-bg: #f6f8fa;
   --btn-active-bg: #1f2328;
   --btn-active-text: #ffffff;
+  --hover-bg: #f6f8fa;
+  --hover-strong: #e8ecf0;
 }
 
 @media (prefers-color-scheme: dark) {
@@ -23,6 +25,8 @@
     --btn-bg: #151b23;
     --btn-active-bg: #e6edf3;
     --btn-active-text: #0d1117;
+    --hover-bg: #161b22;
+    --hover-strong: #212830;
   }
 }
 
@@ -105,6 +109,12 @@ body {
   line-height: 1.25;
 }
 
+.name-alt {
+  font-size: 0.55em;
+  font-weight: 400;
+  color: var(--muted);
+}
+
 .headline {
   margin: 4px 0 8px;
   font-size: 18px;
@@ -147,6 +157,40 @@ body {
   font-weight: 600;
 }
 
+/* The section heading is a disclosure button that looks like a heading. */
+.section-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.chevron {
+  width: 8px;
+  height: 8px;
+  margin: 0 6px 4px 0;
+  border-right: 2px solid var(--muted);
+  border-bottom: 2px solid var(--muted);
+  transform: rotate(45deg);
+  transition: transform 0.15s;
+}
+
+.section-toggle[aria-expanded="false"] .chevron {
+  margin-bottom: 0;
+  transform: rotate(-45deg);
+}
+
+.section-toggle:hover .chevron {
+  border-color: var(--text);
+}
+
 .summary {
   margin: 0;
 }
@@ -159,20 +203,26 @@ body {
   border-left: 2px solid var(--line);
 }
 
+/* Padding with matching negative margins gives the hover background room
+   without moving the text. */
 .job {
   position: relative;
-  padding-bottom: 20px;
+  margin: 0 -12px 4px;
+  padding: 8px 12px;
+  border-radius: 8px;
+  transition: background-color 0.15s;
 }
 
 .job:last-child {
-  padding-bottom: 0;
+  margin-bottom: 0;
 }
 
+/* Timeline dot, centered on the line and the first text line. */
 .job::before {
   content: "";
   position: absolute;
-  left: -26px;
-  top: 8px;
+  left: -14px;
+  top: 16px;
   width: 10px;
   height: 10px;
   border-radius: 50%;
@@ -222,7 +272,10 @@ body {
 }
 
 .bullets li {
-  margin: 3px 0;
+  margin: 3px -4px;
+  padding: 0 4px;
+  border-radius: 4px;
+  transition: background-color 0.15s;
 }
 
 code {
@@ -237,8 +290,20 @@ code {
 .skills {
   display: grid;
   grid-template-columns: max-content 1fr;
-  gap: 6px 16px;
+  column-gap: 16px;
   margin: 0;
+}
+
+/* Each row spans both columns and reuses them (subgrid), so it can
+   highlight as one unit while the columns stay aligned. */
+.skill-row {
+  display: grid;
+  grid-column: 1 / -1;
+  grid-template-columns: subgrid;
+  margin: 0 -8px;
+  padding: 3px 8px;
+  border-radius: 6px;
+  transition: background-color 0.15s;
 }
 
 .skills dt {
@@ -256,7 +321,33 @@ code {
 }
 
 .edu {
-  padding: 4px 0;
+  margin: 0 -8px;
+  padding: 4px 8px;
+  border-radius: 6px;
+  transition: background-color 0.15s;
+}
+
+/* Hover highlights, only on devices with a mouse. */
+@media (hover: hover) {
+  .job:hover,
+  .skill-row:hover,
+  .edu:hover {
+    background: var(--hover-bg);
+  }
+
+  .job:hover::before {
+    background: var(--accent);
+  }
+
+  .bullets li:hover {
+    background: var(--hover-strong);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+  }
 }
 
 .degree {
@@ -288,11 +379,10 @@ code {
 
   .skills {
     grid-template-columns: 1fr;
-    gap: 0;
   }
 
-  .skills dd {
-    margin-bottom: 8px;
+  .skill-row {
+    padding-bottom: 8px;
   }
 }
 
@@ -319,8 +409,14 @@ code {
   }
 
   .toolbar,
-  .noscript {
+  .noscript,
+  .chevron {
     display: none;
+  }
+
+  /* Collapsed sections are always printed. */
+  .section-body {
+    display: block !important;
   }
 
   .resume {

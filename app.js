@@ -47,9 +47,39 @@
     return node;
   }
 
-  function section(title, body) {
+  // Keys of collapsed sections. Kept across re-renders so switching
+  // language doesn't reopen them; not saved across page loads.
+  const collapsed = new Set();
+
+  // A section whose heading is a disclosure button. Collapsed bodies are
+  // still printed in full (see the print styles).
+  function section(key, title, body) {
+    const bodyId = `section-${key}`;
+    const wrapper = el('div', 'section-body');
+    wrapper.id = bodyId;
+    wrapper.append(body);
+
+    const button = el('button', 'section-toggle');
+    button.type = 'button';
+    button.setAttribute('aria-controls', bodyId);
+    button.append(el('span', null, title), el('span', 'chevron'));
+
+    const setOpen = (open) => {
+      button.setAttribute('aria-expanded', String(open));
+      wrapper.hidden = !open;
+    };
+    setOpen(!collapsed.has(key));
+    button.addEventListener('click', () => {
+      const open = collapsed.has(key);
+      if (open) collapsed.delete(key);
+      else collapsed.add(key);
+      setOpen(open);
+    });
+
+    const heading = el('h2', 'section-title');
+    heading.append(button);
     const node = el('section', 'section');
-    node.append(el('h2', 'section-title', title), body);
+    node.append(heading, wrapper);
     return node;
   }
 
@@ -72,7 +102,9 @@
       item.append(a);
       list.append(item);
     }
-    header.append(el('h1', 'name', shared.name), el('p', 'headline', t.headline), list);
+    const name = el('h1', 'name', t.name);
+    if (t.nameAlt) name.append(' ', el('span', 'name-alt', t.nameAlt));
+    header.append(name, el('p', 'headline', t.headline), list);
     return header;
   }
 
@@ -92,7 +124,12 @@
 
   function renderSkills(skills) {
     const list = el('dl', 'skills');
-    for (const skill of skills) list.append(el('dt', null, skill.category), el('dd', null, skill.items.join(' · ')));
+    for (const skill of skills) {
+      // A div per row so the whole row can be highlighted on hover.
+      const row = el('div', 'skill-row');
+      row.append(el('dt', null, skill.category), el('dd', null, skill.items.join(' · ')));
+      list.append(row);
+    }
     return list;
   }
 
@@ -115,10 +152,10 @@
 
     document.getElementById('resume').replaceChildren(
       renderHeader(data.shared, t, contact),
-      section(t.ui.summary, el('p', 'summary', t.summary)),
-      section(t.ui.experience, timeline),
-      section(t.ui.skills, renderSkills(t.skills)),
-      section(t.ui.education, renderEducation(t.education)),
+      section('summary', t.ui.summary, el('p', 'summary', t.summary)),
+      section('experience', t.ui.experience, timeline),
+      section('skills', t.ui.skills, renderSkills(t.skills)),
+      section('education', t.ui.education, renderEducation(t.education)),
     );
 
     document.documentElement.lang = t.meta.htmlLang;

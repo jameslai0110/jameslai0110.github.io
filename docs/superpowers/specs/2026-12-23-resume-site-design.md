@@ -60,6 +60,10 @@ Single column, max width about 800px, matching the style of the current PDF:
 5. **Skills**: category label + values.
 6. **Education**: degree, school, years. No project lines.
 
+Interaction:
+- **Collapsible sections**: each section heading (Summary, Experience, Skills, Education) is a disclosure button with a chevron. All sections start expanded. Collapsed state is kept when switching language but not saved across page loads. Print always shows every section, without chevrons.
+- **Hover highlight** (mouse devices only, `@media (hover: hover)`): hovering a job gives it a light background and turns its timeline dot to the accent color; the hovered bullet gets a stronger background. Skill rows and education rows also highlight. No transitions when the visitor prefers reduced motion.
+
 Visual style: white background, dark text, one accent color for job titles, system fonts (with PingFang TC / Noto Sans TC for Chinese). Dark mode follows the system setting.
 
 Phone layout: same order; dates move under the company name; 16px side margins; no horizontal scrolling.
@@ -78,7 +82,7 @@ Git commits in this repo use the GitHub noreply address (`19338154+jameslai0110@
 
 ### Header
 
-- Name: Tsung-Yuan Lai (James)
+- Name: Tsung-Yuan Lai (James); Chinese version: 賴宗遠, followed by "Tsung-Yuan Lai (James)" in smaller text
 - Headline: Software Engineer – Backend & Test Infrastructure
 - Location: New Taipei City, Taiwan
 - GitHub: https://github.com/jameslai0110
@@ -146,7 +150,7 @@ Developed internal tooling and co-maintained the backend services and CI/CD infr
 
 ## Chinese version
 
-Translated from the English content above during implementation, then reviewed by James. Company names, technology names, and the English name stay in English; job titles, descriptions, and section headings are translated. Traditional Chinese (Taiwan usage).
+Translated from the English content above during implementation, then reviewed by James. Company names and technology names stay in English; the name is shown as 賴宗遠 with the English name after it; job titles, descriptions, and section headings are translated. Traditional Chinese (Taiwan usage).
 
 ## Testing
 

@@ -3,7 +3,6 @@
 // Wrap code in backticks, e.g. `git diff`.
 const RESUME = {
   shared: {
-    name: 'Tsung-Yuan Lai (James)',
     links: [
       { label: 'GitHub', url: 'https://github.com/jameslai0110' },
       { label: 'LinkedIn', url: 'https://www.linkedin.com/in/james-lai-0213a510a/' },
@@ -12,6 +11,7 @@ const RESUME = {
 
   en: {
     meta: { title: 'Tsung-Yuan Lai (James) — Resume', htmlLang: 'en' },
+    name: 'Tsung-Yuan Lai (James)',
     ui: {
       summary: 'Summary',
       experience: 'Experience',
@@ -101,7 +101,10 @@ const RESUME = {
   },
 
   zh: {
-    meta: { title: 'Tsung-Yuan Lai (James) — 履歷', htmlLang: 'zh-Hant' },
+    meta: { title: '賴宗遠 Tsung-Yuan Lai (James) — 履歷', htmlLang: 'zh-Hant' },
+    name: '賴宗遠',
+    // Shown after the name in smaller text.
+    nameAlt: 'Tsung-Yuan Lai (James)',
     ui: {
       summary: '摘要',
       experience: '工作經歷',
