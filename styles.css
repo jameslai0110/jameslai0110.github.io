@@ -437,6 +437,10 @@ code {
     background: var(--accent);
   }
 
+  .bullets li:hover {
+    list-style-type: disc;
+  }
+
   .bullets li:hover::marker {
     color: var(--accent);
   }
