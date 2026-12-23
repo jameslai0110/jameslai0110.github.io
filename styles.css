@@ -394,10 +394,10 @@ code {
   display: grid;
   grid-column: 1 / -1;
   grid-template-columns: subgrid;
+  position: relative;
   margin: 0 -8px;
   padding: 3px 8px;
-  border-radius: 6px;
-  transition: background-color 0.15s, opacity 0.15s;
+  transition: opacity 0.15s;
 }
 
 .skills dt {
@@ -415,10 +415,30 @@ code {
 }
 
 .edu {
+  position: relative;
   margin: 0 -8px;
   padding: 4px 8px;
-  border-radius: 6px;
-  transition: background-color 0.15s, opacity 0.15s;
+  transition: opacity 0.15s;
+}
+
+/* Dot shown left of a hovered skill or education row, matching the
+   filled marker of a hovered bullet. */
+.skill-row::before,
+.edu::before {
+  content: "";
+  position: absolute;
+  left: -6px;
+  top: 13px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent);
+  opacity: 0;
+  transition: opacity 0.15s;
+}
+
+.edu::before {
+  top: 14px;
 }
 
 /* Hover highlights, only on devices with a mouse. */
@@ -426,9 +446,7 @@ code {
    accent color and other jobs fade slightly; the hovered bullet's marker
    follows. Skill and education rows fade the same way. */
 @media (hover: hover) {
-  .timeline:has(.job:hover) .job:not(:hover),
-  .skills:has(.skill-row:hover) .skill-row:not(:hover),
-  .education:has(.edu:hover) .edu:not(:hover) {
+  .timeline:has(.job:hover) .job:not(:hover) {
     opacity: 0.7;
   }
 
@@ -451,9 +469,16 @@ code {
     opacity: 0.35;
   }
 
-  .skill-row:hover dt,
-  .edu:hover .degree {
-    color: var(--accent);
+  /* Skills and education behave like bullets: the hovered row gets a
+     filled accent dot and the other rows fade well back. */
+  .skills:has(.skill-row:hover) .skill-row:not(:hover),
+  .education:has(.edu:hover) .edu:not(:hover) {
+    opacity: 0.35;
+  }
+
+  .skill-row:hover::before,
+  .edu:hover::before {
+    opacity: 1;
   }
 }
 

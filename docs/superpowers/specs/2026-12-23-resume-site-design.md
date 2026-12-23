@@ -69,7 +69,7 @@ Visual refinements (2026-12-23):
 - **Highlighted results**: `**…**` in content renders as bold accent text. Only outcome numbers are highlighted (10–20s → under 3s, 35 → 10 min, 90%). `check-content.js` requires the same highlights in both languages.
 - **Tech tags**: one row of tags per job (identical in both languages, checked). Hidden in print to keep two pages.
 - **Side table of contents**: on screens ≥1200px, fixed left of the column; marks the section being read (scroll position, last section wins at the page bottom); a link to a collapsed section opens it. Hidden on narrower screens and in print.
-- **Hover focus**: no background boxes. The hovered job's timeline segment and dot turn to the accent color and other jobs fade to 70%; the hovered bullet's marker becomes a filled accent-colored dot and its sibling bullets fade to 35% opacity (no weight change, so nothing reflows). Skill and education rows fade the same way, with the hovered row's label in the accent color.
+- **Hover focus**: no background boxes. The hovered job's timeline segment and dot turn to the accent color and other jobs fade to 70%; the hovered bullet's marker becomes a filled accent-colored dot and its sibling bullets fade to 35% opacity (no weight change, so nothing reflows). Skill and education rows behave like bullets: the hovered row gets a filled accent dot on its left and the other rows fade to 35%.
 - **GitHub link removed**: the candidate's projects are private. Only LinkedIn is shown.
 
 Visual style: white background, dark text, one accent color for job titles, system fonts (with PingFang TC / Noto Sans TC for Chinese). Dark mode follows the system setting.
