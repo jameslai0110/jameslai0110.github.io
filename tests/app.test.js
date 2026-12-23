@@ -1,6 +1,6 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
-const { pickLang, splitCode, pdfPath, isPrivateAllowed } = require('../app.js');
+const { pickLang, parseInline, pdfPath, isPrivateAllowed } = require('../app.js');
 
 test('pickLang: URL param wins', () => {
   assert.equal(pickLang('zh', 'en', ['en-US']), 'zh');
@@ -20,16 +20,32 @@ test('pickLang: falls back to the first browser language', () => {
   assert.equal(pickLang(null, null, undefined), 'en');
 });
 
-test('splitCode: marks backtick segments as code', () => {
-  assert.deepEqual(splitCode('use `git diff` here'), [
-    { code: false, text: 'use ' },
-    { code: true, text: 'git diff' },
-    { code: false, text: ' here' },
+test('parseInline: marks backtick segments as code', () => {
+  assert.deepEqual(parseInline('use `git diff` here'), [
+    { type: 'text', text: 'use ' },
+    { type: 'code', text: 'git diff' },
+    { type: 'text', text: ' here' },
   ]);
 });
 
-test('splitCode: plain text is one segment', () => {
-  assert.deepEqual(splitCode('plain'), [{ code: false, text: 'plain' }]);
+test('parseInline: marks **double-asterisk** segments as strong', () => {
+  assert.deepEqual(parseInline('from **35 to 10 min** by'), [
+    { type: 'text', text: 'from ' },
+    { type: 'strong', text: '35 to 10 min' },
+    { type: 'text', text: ' by' },
+  ]);
+});
+
+test('parseInline: code and strong in one string', () => {
+  assert.deepEqual(parseInline('`a` then **b**'), [
+    { type: 'code', text: 'a' },
+    { type: 'text', text: ' then ' },
+    { type: 'strong', text: 'b' },
+  ]);
+});
+
+test('parseInline: plain text is one segment', () => {
+  assert.deepEqual(parseInline('plain'), [{ type: 'text', text: 'plain' }]);
 });
 
 test('pdfPath: per-language public PDF', () => {

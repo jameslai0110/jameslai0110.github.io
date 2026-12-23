@@ -1,6 +1,10 @@
 #!/usr/bin/env node
 'use strict';
 
+function countHighlights(text) {
+  return (text.match(/\*\*[^*]+\*\*/g) || []).length;
+}
+
 // Checks that the en and zh content have the same structure, so a job,
 // bullet, or skill can't be added in one language and forgotten in the other.
 function compareContent(data) {
@@ -17,6 +21,13 @@ function compareContent(data) {
     const label = `experience[${i}] (${job.company})`;
     same(`${label} bullets`, job.bullets.length, other.bullets.length);
     same(`${label} intro`, Boolean(job.intro), Boolean(other.intro));
+    // Tech tags are not translated, so they must be identical.
+    same(`${label} tags`, (job.tags || []).join(', '), (other.tags || []).join(', '));
+    // The same results must be highlighted (**...**) in both languages.
+    job.bullets.forEach((bullet, b) => {
+      if (other.bullets[b] == null) return;
+      same(`${label} bullet ${b + 1} highlights`, countHighlights(bullet), countHighlights(other.bullets[b]));
+    });
     // Company names may be translated; the period must match exactly.
     same(`experience[${i}] period`, job.period, other.period);
   });

@@ -12,12 +12,19 @@
     return first.startsWith('zh') ? 'zh' : 'en';
   }
 
-  // Splits "a `b` c" into text and inline-code segments.
-  function splitCode(text) {
-    return text
-      .split('`')
-      .map((part, i) => ({ code: i % 2 === 1, text: part }))
-      .filter((part) => part.text !== '');
+  // Splits text into plain, `code`, and **strong** (highlighted result) segments.
+  function parseInline(text) {
+    const parts = [];
+    const pattern = /`([^`]+)`|\*\*([^*]+)\*\*/g;
+    let last = 0;
+    let match;
+    while ((match = pattern.exec(text))) {
+      if (match.index > last) parts.push({ type: 'text', text: text.slice(last, match.index) });
+      parts.push(match[1] != null ? { type: 'code', text: match[1] } : { type: 'strong', text: match[2] });
+      last = pattern.lastIndex;
+    }
+    if (last < text.length) parts.push({ type: 'text', text: text.slice(last) });
+    return parts;
   }
 
   function pdfPath(lang) {
@@ -41,8 +48,10 @@
 
   function richText(tag, text) {
     const node = el(tag);
-    for (const part of splitCode(text)) {
-      node.append(part.code ? el('code', null, part.text) : document.createTextNode(part.text));
+    for (const part of parseInline(text)) {
+      if (part.type === 'code') node.append(el('code', null, part.text));
+      else if (part.type === 'strong') node.append(el('strong', 'metric', part.text));
+      else node.append(document.createTextNode(part.text));
     }
     return node;
   }
@@ -79,8 +88,63 @@
     const heading = el('h2', 'section-title');
     heading.append(button);
     const node = el('section', 'section');
+    node.id = `sec-${key}`;
     node.append(heading, wrapper);
     return node;
+  }
+
+  const SECTION_KEYS = ['summary', 'experience', 'skills', 'education'];
+  let tocLinks = {};
+  // After a TOC click, keep the clicked link marked while the page scrolls.
+  let tocPinnedUntil = 0;
+
+  function markCurrent(key) {
+    for (const [k, a] of Object.entries(tocLinks)) {
+      if (k === key) a.setAttribute('aria-current', 'true');
+      else a.removeAttribute('aria-current');
+    }
+  }
+
+  // The current section is the last one whose top has passed the upper
+  // third of the window. Short sections at the end can never get there,
+  // so at the bottom of the page the last section on screen wins.
+  function updateCurrentSection() {
+    if (Date.now() < tocPinnedUntil) return;
+    const atBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2;
+    let current = SECTION_KEYS[0];
+    for (const key of SECTION_KEYS) {
+      const node = document.getElementById(`sec-${key}`);
+      if (!node) continue;
+      const top = node.getBoundingClientRect().top;
+      if (top <= window.innerHeight * 0.35 || (atBottom && top < window.innerHeight)) current = key;
+    }
+    markCurrent(current);
+  }
+
+  // Side table of contents (wide screens only, see styles). Marks the
+  // section being read, and opens a collapsed section when its link is used.
+  function renderToc(t) {
+    const nav = document.getElementById('toc');
+    nav.setAttribute('aria-label', t.ui.sections);
+    const list = el('ul');
+    const links = {};
+    for (const key of SECTION_KEYS) {
+      const a = el('a', null, t.ui[key]);
+      a.href = `#sec-${key}`;
+      a.addEventListener('click', () => {
+        const toggle = document.querySelector(`#sec-${key} .section-toggle`);
+        if (toggle && toggle.getAttribute('aria-expanded') === 'false') toggle.click();
+        markCurrent(key);
+        tocPinnedUntil = Date.now() + 1000;
+      });
+      links[key] = a;
+      const item = el('li');
+      item.append(a);
+      list.append(item);
+    }
+    nav.replaceChildren(list);
+    tocLinks = links;
+    updateCurrentSection();
   }
 
   function displayUrl(url) {
@@ -115,6 +179,11 @@
     const head = el('div', 'job-head');
     head.append(title, el('span', 'period', job.period));
     item.append(head);
+    if (job.tags) {
+      const tags = el('ul', 'tags');
+      for (const tag of job.tags) tags.append(el('li', 'tag', tag));
+      item.append(tags);
+    }
     if (job.intro) item.append(el('p', 'job-intro', job.intro));
     const bullets = el('ul', 'bullets');
     for (const text of job.bullets) bullets.append(richText('li', text));
@@ -157,6 +226,7 @@
       section('skills', t.ui.skills, renderSkills(t.skills)),
       section('education', t.ui.education, renderEducation(t.education)),
     );
+    renderToc(t);
 
     document.documentElement.lang = t.meta.htmlLang;
     document.title = t.meta.title;
@@ -208,6 +278,7 @@
 
   function init() {
     initBackToTop();
+    window.addEventListener('scroll', updateCurrentSection, { passive: true });
     let lang = pickLang(
       new URLSearchParams(location.search).get('lang'),
       readStoredLang(),
@@ -241,7 +312,7 @@
     }
   }
 
-  const api = { pickLang, splitCode, pdfPath, isPrivateAllowed };
+  const api = { pickLang, parseInline, pdfPath, isPrivateAllowed };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   if (typeof document !== 'undefined') init();
 })(typeof window !== 'undefined' ? window : globalThis);

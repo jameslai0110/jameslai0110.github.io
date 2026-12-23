@@ -54,7 +54,7 @@ Plain HTML/CSS/JavaScript with no build step and no dependencies. All resume tex
 Single column, max width about 800px, matching the style of the current PDF:
 
 1. **Toolbar** (top right): language toggle, Download PDF. Hidden in print.
-2. **Header**: name, headline, location, links (GitHub, LinkedIn). Private PDFs also show email and phone.
+2. **Header**: name, headline, location, LinkedIn link. Private PDFs also show email and phone.
 3. **Summary**
 4. **Experience**: vertical timeline with dots. Each job shows company, title, dates, optional one-line intro, and bullets.
 5. **Skills**: category label + values.
@@ -64,6 +64,14 @@ Interaction:
 - **Collapsible sections**: each section heading (Summary, Experience, Skills, Education) is a disclosure button with a chevron. All sections start expanded. Collapsed state is kept when switching language but not saved across page loads. Print always shows every section, without chevrons.
 - **Hover highlight** (mouse devices only, `@media (hover: hover)`): hovering a job gives it a light background and turns its timeline dot to the accent color; the hovered bullet gets a stronger background. Skill rows and education rows also highlight. No transitions when the visitor prefers reduced motion.
 
+Visual refinements (2026-12-23):
+- **Hero**: larger name (44px, 32px on phones), headline in the accent color, summary set as a lead paragraph. Latin text uses IBM Plex Sans / Plex Mono (Google Fonts); Chinese uses system fonts.
+- **Highlighted results**: `**…**` in content renders as bold accent text. Only outcome numbers are highlighted (10–20s → under 3s, 35 → 10 min, 90%). `check-content.js` requires the same highlights in both languages.
+- **Tech tags**: one row of tags per job (identical in both languages, checked). Hidden in print to keep two pages.
+- **Side table of contents**: on screens ≥1200px, fixed left of the column; marks the section being read (scroll position, last section wins at the page bottom); a link to a collapsed section opens it. Hidden on narrower screens and in print.
+- **Hover focus**: hovering a job, skill row, or education row fades its siblings (opacity 0.4); the hovered bullet gets an accent bar.
+- **GitHub link removed**: the candidate's projects are private. Only LinkedIn is shown.
+
 Visual style: white background, dark text, one accent color for job titles, system fonts (with PingFang TC / Noto Sans TC for Chinese). Dark mode follows the system setting.
 
 Phone layout: same order; dates move under the company name; 16px side margins; no horizontal scrolling.
@@ -72,7 +80,7 @@ Print/PDF: A4, toolbar hidden, links printed as text, black on white, target two
 
 ## Privacy
 
-Public site and public PDFs show: name, location (New Taipei City, Taiwan), GitHub, LinkedIn. Recruiters contact James through LinkedIn.
+Public site and public PDFs show: name, location (New Taipei City, Taiwan), LinkedIn. Recruiters contact James through LinkedIn.
 
 Never public: email, phone number, address, birthday. Email and phone appear only in the private PDFs, which are built locally and not committed.
 

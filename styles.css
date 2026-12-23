@@ -38,10 +38,16 @@ body {
   margin: 0;
   background: var(--bg);
   color: var(--text);
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue", Arial,
-    "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+  font-family: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue",
+    Arial, "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
   font-size: 16px;
   line-height: 1.6;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
 }
 
 :focus-visible {
@@ -102,23 +108,30 @@ body {
   padding: 24px 16px 64px;
 }
 
+.header {
+  padding: 16px 0 8px;
+}
+
 .name {
   margin: 0;
-  font-size: 32px;
-  font-weight: 600;
-  line-height: 1.25;
+  font-size: 44px;
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
 }
 
 .name-alt {
-  font-size: 0.55em;
+  font-size: 0.45em;
   font-weight: 400;
+  letter-spacing: 0;
   color: var(--muted);
 }
 
 .headline {
-  margin: 4px 0 8px;
-  font-size: 18px;
-  color: var(--muted);
+  margin: 10px 0 14px;
+  font-size: 20px;
+  font-weight: 500;
+  color: var(--accent);
 }
 
 .contact {
@@ -193,6 +206,8 @@ body {
 
 .summary {
   margin: 0;
+  font-size: 17px;
+  line-height: 1.7;
 }
 
 /* Experience timeline */
@@ -210,7 +225,7 @@ body {
   margin: 0 -12px 4px;
   padding: 8px 12px;
   border-radius: 8px;
-  transition: background-color 0.15s;
+  transition: background-color 0.15s, opacity 0.15s;
 }
 
 .job:last-child {
@@ -266,6 +281,73 @@ body {
   color: var(--muted);
 }
 
+.metric {
+  font-weight: 700;
+  color: var(--accent);
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 6px 0 2px;
+  padding: 0;
+  list-style: none;
+}
+
+.tag {
+  padding: 1px 8px;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  font-size: 12.5px;
+  line-height: 1.6;
+  color: var(--muted);
+}
+
+/* Side table of contents: only where there is room left of the column. */
+.toc {
+  display: none;
+}
+
+@media (min-width: 1200px) {
+  .toc {
+    display: block;
+    position: fixed;
+    top: 140px;
+    left: max(16px, calc((100vw - 800px) / 2 - 180px));
+    width: 150px;
+  }
+
+  .toc ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .toc a {
+    display: block;
+    padding: 6px 12px;
+    border-left: 2px solid var(--line);
+    font-size: 14px;
+    color: var(--muted);
+    text-decoration: none;
+  }
+
+  .toc a:hover {
+    color: var(--text);
+  }
+
+  .toc a[aria-current="true"] {
+    border-left-color: var(--accent);
+    color: var(--text);
+    font-weight: 600;
+  }
+}
+
+.section {
+  scroll-margin-top: 24px;
+}
+
 .bullets {
   margin: 6px 0 0;
   padding-left: 20px;
@@ -275,14 +357,14 @@ body {
   margin: 3px -4px;
   padding: 0 4px;
   border-radius: 4px;
-  transition: background-color 0.15s;
+  transition: background-color 0.15s, opacity 0.15s;
 }
 
 code {
   padding: 1px 4px;
   border-radius: 4px;
   background: var(--code-bg);
-  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-family: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   font-size: 0.9em;
 }
 
@@ -303,7 +385,7 @@ code {
   margin: 0 -8px;
   padding: 3px 8px;
   border-radius: 6px;
-  transition: background-color 0.15s;
+  transition: background-color 0.15s, opacity 0.15s;
 }
 
 .skills dt {
@@ -324,7 +406,7 @@ code {
   margin: 0 -8px;
   padding: 4px 8px;
   border-radius: 6px;
-  transition: background-color 0.15s;
+  transition: background-color 0.15s, opacity 0.15s;
 }
 
 /* Hover highlights, only on devices with a mouse. */
@@ -335,12 +417,19 @@ code {
     background: var(--hover-bg);
   }
 
+  .timeline:has(.job:hover) .job:not(:hover),
+  .skills:has(.skill-row:hover) .skill-row:not(:hover),
+  .education:has(.edu:hover) .edu:not(:hover) {
+    opacity: 0.4;
+  }
+
   .job:hover::before {
     background: var(--accent);
   }
 
   .bullets li:hover {
     background: var(--hover-strong);
+    box-shadow: inset 3px 0 0 var(--accent);
   }
 }
 
@@ -407,7 +496,11 @@ code {
 /* Phone */
 @media (max-width: 600px) {
   .name {
-    font-size: 26px;
+    font-size: 32px;
+  }
+
+  .headline {
+    font-size: 18px;
   }
 
   .job-head,
@@ -450,7 +543,9 @@ code {
   .toolbar,
   .noscript,
   .chevron,
-  .to-top {
+  .to-top,
+  .toc,
+  .tags {
     display: none;
   }
 
@@ -466,6 +561,11 @@ code {
 
   .name {
     font-size: 20pt;
+  }
+
+  .summary {
+    font-size: inherit;
+    line-height: inherit;
   }
 
   .headline {

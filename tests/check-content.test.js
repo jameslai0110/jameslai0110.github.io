@@ -45,6 +45,22 @@ test('different period is reported', () => {
   assert.match(compareContent(data(lang(), zh)).join('\n'), /experience\[1\] period/);
 });
 
+test('different tags are reported', () => {
+  const en = lang();
+  const zh = lang();
+  en.experience[0].tags = ['Django', 'MSSQL'];
+  zh.experience[0].tags = ['Django'];
+  assert.match(compareContent(data(en, zh)).join('\n'), /experience\[0\] \(Acme\) tags/);
+});
+
+test('different number of highlighted metrics is reported', () => {
+  const en = lang();
+  const zh = lang();
+  en.experience[0].bullets = ['cut **35 to 10 min**', 'b'];
+  zh.experience[0].bullets = ['縮到 10 分鐘', 'b'];
+  assert.match(compareContent(data(en, zh)).join('\n'), /experience\[0\] \(Acme\) bullet 1 highlights: en has 1, zh has 0/);
+});
+
 test('translated company names are allowed', () => {
   const zh = lang();
   zh.experience[0].company = '巴可';
