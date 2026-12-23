@@ -359,21 +359,23 @@ code {
   color: var(--muted);
 }
 
-/* Back-to-top button: fixed bottom right, appears after scrolling. */
+/* Back-to-top button: appears after scrolling. On wide screens it sits just
+   right of the 800px content column instead of at the far window edge;
+   on narrow screens it falls back to the bottom-right corner. */
 .to-top {
   position: fixed;
-  right: 16px;
-  bottom: 16px;
+  right: max(16px, calc((100vw - 800px) / 2 - 64px));
+  bottom: 24px;
   display: grid;
   place-items: center;
-  width: 44px;
-  height: 44px;
+  width: 48px;
+  height: 48px;
   padding: 0;
-  border: 1px solid var(--line);
+  border: 0;
   border-radius: 50%;
-  background: var(--btn-bg);
-  color: var(--text);
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+  background: var(--btn-active-bg);
+  color: var(--btn-active-text);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
   cursor: pointer;
   opacity: 0;
   visibility: hidden;
@@ -387,8 +389,9 @@ code {
   transform: none;
 }
 
-.to-top:hover {
-  border-color: var(--text);
+.to-top.is-visible:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.3);
 }
 
 .name:focus {
