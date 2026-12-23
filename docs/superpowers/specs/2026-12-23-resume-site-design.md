@@ -142,7 +142,7 @@ Developed internal tooling and co-maintained the backend services and CI/CD infr
 ### Education
 
 - M.S., Computer Science — Fu Jen Catholic University — 2011 – 2013
-- B.S., Electrical Engineering — Lung Hwa University — 2007 – 2011
+- B.S., Electronic Engineering — Lung Hwa University of Science and Technology — 2007 – 2011
 
 ## Chinese version
 

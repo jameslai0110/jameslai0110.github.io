@@ -493,7 +493,7 @@ const RESUME = {
     ],
     education: [
       { degree: 'M.S., Computer Science', school: 'Fu Jen Catholic University', period: '2011 – 2013' },
-      { degree: 'B.S., Electrical Engineering', school: 'Lung Hwa University', period: '2007 – 2011' },
+      { degree: 'B.S., Electronic Engineering', school: 'Lung Hwa University of Science and Technology', period: '2007 – 2011' },
     ],
   },
 
