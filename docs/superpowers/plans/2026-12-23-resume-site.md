@@ -582,7 +582,7 @@ const RESUME = {
     ],
     education: [
       { degree: '資訊工程學系 碩士', school: '輔仁大學', period: '2011 – 2013' },
-      { degree: '電機工程系 學士', school: '龍華科技大學', period: '2007 – 2011' },
+      { degree: '電子工程系 學士', school: '龍華科技大學', period: '2007 – 2011' },
     ],
   },
 };
