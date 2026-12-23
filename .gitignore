@@ -1,0 +1,5 @@
+# Private contact info and private PDFs: never commit
+contact.local.js
+private/
+
+.DS_Store
