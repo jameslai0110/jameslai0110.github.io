@@ -40,7 +40,7 @@ const RESUME = {
           'Designed the fastboot (firmware flashing) module and added ADB APIs in the shared device-control package. Both sit behind one config-driven API shared by 2 Android products.',
           "Wrote several AI skills for GitHub Copilot and Claude Code that connect AI agents to internal systems. Given a Jenkins build link, one analyzes the failure log in the background and summarizes likely causes, and another files the result as a Jira ticket in the team's format. Others query test data through the reporting platform's API and the PractiTest API.",
           "Redesigned the team's existing Appium code around the Page Object Model and added features, so testers can extend tests quickly when products add pages. Still in use.",
-          'Sole QA in a 5-person cross-functional squad for one year. Wrote E2E test cases and acceptance criteria from specs, and automated **90%** of test items for owned features, including peripheral plug/unplug simulated by commands. Stabilized flaky tests by improving waits for slow hardware responses.',
+          'QA in a 5-person development team. Wrote E2E test cases and acceptance criteria from specs, and automated **90%** of test items for owned features, including peripheral plug/unplug simulated by commands. Stabilized flaky tests by improving waits for slow hardware responses.',
         ],
       },
       {
