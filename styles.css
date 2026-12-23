@@ -9,8 +9,6 @@
   --btn-bg: #f6f8fa;
   --btn-active-bg: #1f2328;
   --btn-active-text: #ffffff;
-  --hover-bg: #f6f8fa;
-  --hover-strong: #e8ecf0;
 }
 
 @media (prefers-color-scheme: dark) {
@@ -25,8 +23,6 @@
     --btn-bg: #151b23;
     --btn-active-bg: #e6edf3;
     --btn-active-text: #0d1117;
-    --hover-bg: #161b22;
-    --hover-strong: #212830;
   }
 }
 
@@ -236,12 +232,26 @@ body {
 .job::before {
   content: "";
   position: absolute;
+  z-index: 1;
   left: -14px;
   top: 16px;
   width: 10px;
   height: 10px;
   border-radius: 50%;
   background: var(--dot);
+  transition: background-color 0.15s;
+}
+
+/* This job's segment of the timeline line, lit on hover. */
+.job::after {
+  content: "";
+  position: absolute;
+  left: -10px;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: transparent;
+  transition: background-color 0.15s;
 }
 
 .job-head,
@@ -354,10 +364,11 @@ body {
 }
 
 .bullets li {
-  margin: 3px -4px;
-  padding: 0 4px;
-  border-radius: 4px;
-  transition: background-color 0.15s, opacity 0.15s;
+  margin: 3px 0;
+}
+
+.bullets li::marker {
+  transition: color 0.15s;
 }
 
 code {
@@ -410,26 +421,28 @@ code {
 }
 
 /* Hover highlights, only on devices with a mouse. */
+/* Hover: no boxes. The hovered job's timeline segment and dot turn to the
+   accent color and other jobs fade slightly; the hovered bullet's marker
+   follows. Skill and education rows fade the same way. */
 @media (hover: hover) {
-  .job:hover,
-  .skill-row:hover,
-  .edu:hover {
-    background: var(--hover-bg);
-  }
-
   .timeline:has(.job:hover) .job:not(:hover),
   .skills:has(.skill-row:hover) .skill-row:not(:hover),
   .education:has(.edu:hover) .edu:not(:hover) {
-    opacity: 0.4;
+    opacity: 0.7;
   }
 
-  .job:hover::before {
+  .job:hover::before,
+  .job:hover::after {
     background: var(--accent);
   }
 
-  .bullets li:hover {
-    background: var(--hover-strong);
-    box-shadow: inset 3px 0 0 var(--accent);
+  .bullets li:hover::marker {
+    color: var(--accent);
+  }
+
+  .skill-row:hover dt,
+  .edu:hover .degree {
+    color: var(--accent);
   }
 }
 
