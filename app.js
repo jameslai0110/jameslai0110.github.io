@@ -163,6 +163,9 @@
     const pdf = document.getElementById('pdf-link');
     pdf.href = pdfPath(lang);
     pdf.textContent = t.ui.downloadPdf;
+    const toTop = document.getElementById('to-top');
+    toTop.setAttribute('aria-label', t.ui.backToTop);
+    toTop.title = t.ui.backToTop;
     for (const button of document.querySelectorAll('[data-lang]')) {
       button.setAttribute('aria-pressed', String(button.dataset.lang === lang));
     }
@@ -184,7 +187,27 @@
     }
   }
 
+  // Shows the button once the visitor has scrolled; on click, scrolls to the
+  // top and moves keyboard focus there too.
+  function initBackToTop() {
+    const button = document.getElementById('to-top');
+    const update = () => button.classList.toggle('is-visible', window.scrollY > 400);
+    window.addEventListener('scroll', update, { passive: true });
+    update();
+
+    button.addEventListener('click', () => {
+      const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      window.scrollTo({ top: 0, behavior: reduceMotion ? 'auto' : 'smooth' });
+      const name = document.querySelector('.name');
+      if (name) {
+        name.tabIndex = -1;
+        name.focus({ preventScroll: true });
+      }
+    });
+  }
+
   function init() {
+    initBackToTop();
     let lang = pickLang(
       new URLSearchParams(location.search).get('lang'),
       readStoredLang(),
