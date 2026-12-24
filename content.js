@@ -34,7 +34,7 @@ const RESUME = {
         bullets: [
           'Implemented a generic fastboot flashing module and extended ADB APIs so CI pipelines automatically flash the firmware under test onto any Android product.',
           'Optimized the PR CI pipeline to run only the device tests affected by the `git diff`, fixing the Jenkinsfile\'s `Method code too large` error and cutting device test time by **about 70%**.',
-          'Owned the internal Django test reporting platform (MSSQL, 500GB, about 30–40 users), fixing N+1 queries, indexing frequently queried fields, and adding Django caching to bring key API response times from **10–20s to under 3s**.',
+          'Optimized API performance on the internal Django test reporting platform (MSSQL, 500GB) by fixing N+1 queries, indexing frequently queried fields, and adding Django caching, cutting key API response times by **over 70%**.',
           'Built AI skills for GitHub Copilot and Claude Code to query test data, analyze Jenkins failure logs, and file Jira tasks and defects in a consistent format.',
           'Implemented a pytest plugin that uploads CI test results to the internal reporting platform and PractiTest.',
           'Built REST APIs on the reporting platform that feed Grafana with test counts, results, and failures per build and product feature, and serve direct user queries.',
@@ -131,7 +131,7 @@ const RESUME = {
         bullets: [
           '實作通用的 fastboot 燒錄模組並擴充 ADB API，讓 Android 產品能在 CI pipeline 中自動燒錄待測版本的韌體。',
           '優化 PR 的 CI pipeline，依 `git diff` 只執行受影響的實機測試，解決 Jenkinsfile 過大導致的 `Method code too large` 錯誤，並減少 **約 70%** 實機測試時間。',
-          '負責內部 Django 測試報告平台（MSSQL、500GB 資料、約 30–40 位使用者），解決 N+1 查詢、為常用欄位建立 index 並導入 Django cache，關鍵 API 回應時間從 **10–20 秒縮短至 3 秒內**。',
+          '優化內部 Django 測試報告平台（MSSQL、500GB 資料）的 API 效能，解決 N+1 查詢、為常用欄位建立 index 並導入 Django cache，關鍵 API 回應時間縮短 **超過 70%**。',
           '開發支援 GitHub Copilot 與 Claude Code 的 AI skill，用於查詢測試資料、分析 Jenkins 的失敗 log，並依需求開立格式統一的 Jira Task 與 Defect。',
           '實作 pytest plugin，將 CI 測試結果上傳至內部測試報告平台與 PractiTest。',
           '開發測試報告平台的 REST API，供 Grafana 依 build 與產品功能顯示測試數量、結果與失敗項目，並開放使用者直接查詢。',
