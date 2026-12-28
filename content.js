@@ -23,7 +23,7 @@ const RESUME = {
     headline: 'Software Engineer – Backend & Test Infrastructure',
     location: 'New Taipei City, Taiwan',
     summary:
-      'Software engineer with 10+ years, mostly in Python backend. At Barco, implemented the fastboot flashing module and added ADB APIs for Android devices, built CI tooling for physical-device tests, and owned a Django test reporting platform. Before that, built API services for a forex trading platform and online games, and backend services for an enterprise cloud storage product. Started out in embedded Linux at NEXCOM, developing a Linux BSP (Yocto, kernel drivers) for an industrial product. Main stack: Python, Django, Flask, MySQL/MSSQL, Redis, Linux, and Docker.',
+      'Software engineer with 10+ years, mostly in Python backend. At Barco, developed and maintained a Python test automation framework (including a fastboot flashing module for Android devices) and improved the performance of the CI pipeline and the Django test reporting platform. Before that, built API services for a forex trading platform and online games, and backend services for an enterprise cloud storage product. Started out in embedded Linux at NEXCOM, developing a Linux BSP (Yocto, kernel drivers) for an industrial product. Main stack: Python, Django, Flask, MySQL/MSSQL, Redis, Linux, and Docker.',
     experience: [
       {
         company: 'Barco',
@@ -33,15 +33,15 @@ const RESUME = {
         intro: 'Developed internal tooling and co-maintained backend services and CI/CD for a global test organization.',
         bullets: [
           'Developed and maintained the company\'s internal Python test automation framework, covering device control (ADB, fastboot), communication interfaces (SSH, FTP, REST API), and UI automation (Selenium, Appium).',
-          'Optimized the PR CI pipeline to run only the device tests affected by the `git diff`, fixing the Jenkinsfile\'s `Method code too large` error and cutting device test time by **about 70%**.',
           'Built the mobile app test automation framework on Appium, with a Jenkins pipeline and screenshot comparison.',
-          'Optimized API performance on the internal Django test reporting platform (MSSQL, 500GB) by fixing N+1 queries, indexing frequently queried fields, and adding Django caching, cutting key API response times by **over 70%**.',
-          'Built AI skills for GitHub Copilot and Claude Code to query test data, analyze Jenkins failure logs, and file Jira tasks and defects in a consistent format.',
-          'Implemented a pytest plugin that uploads CI test results to the internal reporting platform and PractiTest.',
-          'Built REST APIs on the reporting platform and a reusable Grafana dashboard to monitor test results for every product and build.',
-          'QA for a 5-person development team. Wrote system tests, raised test automation for owned features to **90%**, and stabilized flaky tests based on hardware behavior.',
           'Refactored the team\'s existing Appium tests with the Page Object Model, standardizing how each page is implemented to cut the cost of adding tests for new pages.',
+          'Optimized the PR CI pipeline to run only the device tests affected by the `git diff`, fixing the Jenkinsfile\'s `Method code too large` error and cutting device test time by **about 70%**.',
+          'Implemented a pytest plugin that uploads CI test results to the internal reporting platform and PractiTest.',
+          'Optimized API performance on the internal Django test reporting platform (MSSQL, 500GB) by fixing N+1 queries, indexing frequently queried fields, and adding Django caching, cutting key API response times by **over 70%**.',
+          'Built REST APIs on the reporting platform and a reusable Grafana dashboard to monitor test results for every product and build.',
           'Built a failure screenshot gallery (Django templates, htmx, JavaScript) with dynamic loading and a loading animation.',
+          'Built AI skills for GitHub Copilot and Claude Code to query test data, analyze Jenkins failure logs, and file Jira tasks and defects in a consistent format.',
+          'QA for a 5-person development team. Wrote system tests, raised test automation for owned features to **90%**, and stabilized flaky tests based on hardware behavior.',
         ],
       },
       {
@@ -120,7 +120,7 @@ const RESUME = {
     headline: '軟體工程師－後端與測試基礎架構',
     location: '台灣新北市',
     summary:
-      '10 年以上軟體開發經驗，以 Python 後端為主。在巴可實作 Android 裝置的 fastboot 燒錄模組並擴充 ADB API、開發實機測試的 CI 工具，並負責 Django 測試報告平台；之前開發過外匯交易平台與遊戲的 API 服務、企業雲端儲存產品的後端；職涯從新漢的嵌入式 Linux 開始，為工業級產品開發 Linux BSP（Yocto、kernel 驅動程式）。熟悉 Python、Django、Flask、MySQL／MSSQL、Redis、Linux 與 Docker。',
+      '10 年以上軟體開發經驗，以 Python 後端為主。在巴可開發與維護 Python 自動化測試框架（含 Android 裝置的 fastboot 燒錄模組），並優化 CI pipeline 與 Django 測試報告平台的效能；之前開發過外匯交易平台與遊戲的 API 服務、企業雲端儲存產品的後端；職涯從新漢的嵌入式 Linux 開始，為工業級產品開發 Linux BSP（Yocto、kernel 驅動程式）。熟悉 Python、Django、Flask、MySQL／MSSQL、Redis、Linux 與 Docker。',
     experience: [
       {
         company: '巴可',
@@ -130,15 +130,15 @@ const RESUME = {
         intro: '在跨國測試部門開發內部工具，並與同事維護後端服務與 CI/CD。',
         bullets: [
           '開發與維護公司內部的 Python 自動化測試框架，涵蓋裝置控制（ADB、fastboot）、通訊介面（SSH、FTP、REST API）與 UI 自動化（Selenium、Appium）。',
-          '優化 PR 的 CI pipeline，依 `git diff` 只執行受影響的實機測試，解決 Jenkinsfile 過大導致的 `Method code too large` 錯誤，並減少 **約 70%** 實機測試時間。',
           '以 Appium 建立行動 App 自動化測試架構，並開發 Jenkins pipeline 與截圖比對功能。',
-          '優化內部 Django 測試報告平台（MSSQL、500GB 資料）的 API 效能，解決 N+1 查詢、為常用欄位建立 index 並導入 Django cache，關鍵 API 回應時間縮短 **超過 70%**。',
-          '開發支援 GitHub Copilot 與 Claude Code 的 AI skill，用於查詢測試資料、分析 Jenkins 的失敗 log，並依需求開立格式統一的 Jira Task 與 Defect。',
-          '實作 pytest plugin，將 CI 測試結果上傳至內部測試報告平台與 PractiTest。',
-          '開發測試報告平台的 REST API，搭配 Grafana 建立通用 dashboard，監控各產品每個 build 的測試結果。',
-          '擔任 5 人開發團隊的 QA，負責撰寫系統測試，將負責功能的測試自動化率提升至 **90%**，並依硬體特性改善 flaky test。',
           '以 Page Object Model（POM）重構團隊既有的 Appium 測試程式，統一各頁面的實作方式，降低新增頁面測試的擴充成本。',
-          '實作失敗截圖的縮圖頁面（Django template、htmx、JavaScript），並加入動態載入與載入動畫。',
+          '優化 PR 的 CI pipeline，依 `git diff` 只執行受影響的實機測試，解決 Jenkinsfile 過大導致的 `Method code too large` 錯誤，並減少 **約 70%** 實機測試時間。',
+          '實作 pytest plugin，將 CI 測試結果上傳至內部測試報告平台與 PractiTest。',
+          '優化內部 Django 測試報告平台（MSSQL、500GB 資料）的 API 效能，解決 N+1 查詢、為常用欄位建立 index 並導入 Django cache，關鍵 API 回應時間縮短 **超過 70%**。',
+          '開發測試報告平台的 REST API，搭配 Grafana 建立通用 dashboard，監控各產品每個 build 的測試結果。',
+          '實作失敗截圖的縮圖頁面（Django template、htmx、JavaScript），支援動態載入並加入 loading 動畫。',
+          '開發支援 GitHub Copilot 與 Claude Code 的 AI skill，用於查詢測試資料、分析 Jenkins 的失敗 log，並依需求開立格式統一的 Jira Task 與 Defect。',
+          '擔任 5 人開發團隊的 QA，撰寫系統測試，將負責功能的測試自動化率提升至 **90%**，並依硬體特性改善 flaky test。',
         ],
       },
       {
